@@ -36,21 +36,6 @@ Our model catches every drop with half the false alarms of always warning. The v
 - **False alarm: PLTR, Aug 12, 2021** (54% risk, fell only 4.9%). A popular, moderately jumpy stock that didn't drop. The model leans heavily on volatility, so it over-warns on stocks like this.
 - **Near miss: ASO, Jun 14, 2021** (43% risk, fell 10.7%). A calm stock that just crossed the 10% line. The model expects drops from jumpy stocks, so calm ones that drop get low scores.
 - **Overall:** half its warnings were false alarms, and on the training months it was only slightly better than always warning, so our test result is probably optimistic.
-
-## Status
-
-| Step | Status |
-| --- | --- |
-| Load Reddit posts, find stock symbols, count mentions | ✅ Done |
-| Detect hype spikes | ✅ Done (121 spikes) |
-| Download prices, label sharp drops, build features | ✅ Done (80 examples) |
-| Split by date, score simple rules, train models | ✅ Done |
-| Checks: random seeds, shuffled labels, volatility rule, Reddit vs. no Reddit | ✅ Done |
-| Warning cutoff chosen on training months (40%), final test result | ✅ Done |
-| Plain-language warnings with specific reasons | ✅ Done |
-| Interactive demo (Gradio app) | ✅ Done |
-| Write-up and demo video | ⏳ In progress |
-
 ## Main finding
 
 > **After a sudden Reddit hype spike, how volatile the stock already is explains most sharp drops.** Ranking spikes by volatility alone scores almost as well as our full model. Adding Reddit hype clues improved the model slightly (PR-AUC 0.90 → 0.93, catching about one more drop out of eight), but our test set is too small to be sure that improvement is real.
@@ -266,4 +251,4 @@ requirements.txt   libraries to install
 
 - **Data:** Reddit WallStreetBets Posts (Gabriel Preda, Kaggle; OpenML ID 43373) · NASDAQ Trader symbol directory · Yahoo Finance via yfinance
 - **Libraries:** pandas, NumPy, scikit-learn, yfinance, Gradio
-- **AI tools:** Claude (Anthropic) was used to help write and debug code, review our pipeline for data leakage, and explain concepts. Every part of the code was reviewed and is understood by the team.
+- **AI tools:** Claude (Anthropic) was used to help debug code, write README and assist in developing ideas.
